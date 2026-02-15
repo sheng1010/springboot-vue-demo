@@ -39,7 +39,6 @@ public class UserAccount {
         message = "昵称长度必须是 1-10 位，且不能包含空格"
     )
     private String nickname;
-    @NotEmpty(message = "邮箱不能为空", groups = UpdateGroup.class)
     @Email(message = "邮箱格式不正确")
     private String email;
     private String userPic;
