@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/testdb?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Tokyo
+    username: root
+    password: 12345678
+
+  # 开发环境允许 Bean 覆盖（常见）
+  main:
+    allow-bean-definition-overriding: true
+
+# 日志级别（开发时看 SQL 很重要）
+logging:
+  level:
+    '[com.example.demo]': debug
+    '[com.baomidou.mybatisplus]': debug
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true

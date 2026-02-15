@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://prod-db-host:3306/proddb?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+    username: prod_user
+    password: prod_password
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: info

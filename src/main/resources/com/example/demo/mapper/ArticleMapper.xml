@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.mapper.ArticleMapper">
+
+    <!-- 动态SQL：文章分页查询 -->
+    <select id="list" resultType="com.example.demo.pojo.Article"> select * from article <where>
+
+            <!-- 分类筛选 -->
+            <if
+                test="categoryId != null"> category_id = #{categoryId} </if>
+
+            <!-- 状态筛选 -->
+            <if test="state != null">
+        and state = #{state} </if>
+
+            <!-- 当前用户 --> and create_user = #{userId} </where>
+
+    </select>
+
+    <select id="listVO" resultType="com.example.demo.pojo.vo.ArticleVO"> SELECT a.id, a.title,
+        a.content, a.cover_img, a.state, a.category_id AS categoryId, a.create_user AS createUser,
+        a.create_time AS createTime, a.update_time AS updateTime, c.category_name AS categoryName
+        FROM article a LEFT JOIN category c ON a.category_id = c.id <where> a.create_user =
+        #{userId} <if test="categoryId != null"> AND a.category_id = #{categoryId} </if>
+
+    <if
+                test="state != null and state != ''"> AND a.state = #{state} </if>
+        </where>
+        ORDER BY a.create_time DESC </select>
+
+
+</mapper>

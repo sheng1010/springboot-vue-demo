@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: demo
+
+  profiles:
+    active: dev   # 当前启用的环境：dev / prod
+
+server:
+  port: 8080
+
+# MyBatis-Plus 公共配置
+mybatis-plus:
+  mapper-locations: classpath:com/example/demo/mapper/*.xml
+  type-aliases-package: com.example.demo.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+gcs:
+  bucket: example_heima
+  credentialsPath: "C:\\Users\\Administrator\\Desktop\\sucai\\englishai-bcea9-9b673204feec.json"
+  publicBaseUrl: https://storage.googleapis.com
+
+data:
+  redis:
+    host: localhost
+    port: 6379
